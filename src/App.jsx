@@ -6,6 +6,7 @@ import Stats from './pages/Stats';
 import { AuthProvider } from './contexts/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
+import UpdatePassword from './pages/UpdatePassword';
 
 // === Komponen Dashboard (Halaman Utama) ===
 import { useEffect, useState } from 'react';
@@ -196,6 +197,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<Login />} />
+          <Route path="/update-password" element={<UpdatePassword />} />
           {/* Semua rute lain (/*) dilindungi oleh ProtectedRoute */}
           <Route path="/*" element={
             <ProtectedRoute>

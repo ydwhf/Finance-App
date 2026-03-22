@@ -6,6 +6,14 @@ import { useAuth } from '../contexts/AuthContext';
 export default function ProtectedRoute({ children }) {
   const { user } = useAuth();
 
+  // Jika sedang dalam mode pemulihan email (Reset Password)
+  if (user && localStorage.getItem('recovery_mode') === 'true') {
+     // Hindari perulangan tanpa batas jika sudah berada di halaman tersebut
+     if (window.location.pathname !== '/update-password') {
+       return <Navigate to="/update-password" replace />;
+     }
+  }
+
   if (!user) {
     return <Navigate to="/login" replace />;
   }

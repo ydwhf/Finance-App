@@ -18,9 +18,14 @@ export function AuthProvider({ children }) {
     fetchUser();
 
     // Dengarkan event login/logout secara real-time
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user ?? null);
       setLoading(false);
+      
+      // Deteksi jika user datang dari link "Reset Password" di email
+      if (event === 'PASSWORD_RECOVERY') {
+        localStorage.setItem('recovery_mode', 'true');
+      }
     });
 
     return () => subscription.unsubscribe();

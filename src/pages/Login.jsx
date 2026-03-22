@@ -98,6 +98,25 @@ export default function Login() {
             {isLogin ? 'Daftar di sini' : 'Masuk di sini'}
           </button>
         </p>
+
+        {isLogin && (
+          <div className="mt-5 text-center">
+            <button 
+              type="button"
+              onClick={async () => {
+                if (!email) return alert('Silakan ketik alamat email Anda ke dalam kotak Email di atas terlebih dahulu, barulah menekan tombol Lupa Sandi.');
+                const { error } = await supabase.auth.resetPasswordForEmail(email, {
+                  redirectTo: 'http://localhost:5173/update-password', // Redirect custom ke app
+                });
+                if (error) alert('Error: ' + error.message);
+                else alert('Tautan reset kata sandi telah sukses dikirim ke: ' + email);
+              }}
+              className="text-xs text-slate-400 hover:text-blue-600 font-semibold transition"
+            >
+              Lupa Sandi Anda?
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Ilustrasi Dekoratif Bawah */}
